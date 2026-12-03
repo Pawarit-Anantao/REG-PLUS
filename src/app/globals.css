@@ -2,25 +2,248 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f1020;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "TH Sarabun New", var(--font-sarabun), sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "TH Sarabun New", var(--font-sarabun), sans-serif;
+}
+
+@keyframes reg-stroke-flow {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes reg-blob-1 {
+  0% {
+    transform: translate3d(-10%, -8%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(18%, 10%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(4%, 22%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(-10%, -8%, 0) scale(1);
+  }
+}
+
+@keyframes reg-blob-2 {
+  0% {
+    transform: translate3d(12%, 14%, 0) scale(1.05);
+  }
+  33% {
+    transform: translate3d(-16%, 6%, 0) scale(0.94);
+  }
+  66% {
+    transform: translate3d(-6%, -18%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(12%, 14%, 0) scale(1.05);
+  }
+}
+
+@keyframes reg-blob-3 {
+  0% {
+    transform: translate3d(0%, 16%, 0) scale(0.96);
+  }
+  40% {
+    transform: translate3d(16%, -12%, 0) scale(1.1);
+  }
+  75% {
+    transform: translate3d(-14%, -4%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0%, 16%, 0) scale(0.96);
+  }
+}
+
+@keyframes reg-divider-flow-y {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes reg-divider-flow-x {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.reg-brand-blob-1 {
+  background: radial-gradient(
+    circle,
+    rgba(164, 216, 255, 0.55) 0%,
+    rgba(196, 230, 255, 0.25) 45%,
+    rgba(196, 230, 255, 0) 75%
+  );
+  animation: reg-blob-1 19s linear infinite;
+}
+
+.reg-brand-blob-2 {
+  background: radial-gradient(
+    circle,
+    rgba(255, 137, 137, 0.45) 0%,
+    rgba(255, 175, 175, 0.2) 45%,
+    rgba(255, 137, 137, 0) 75%
+  );
+  animation: reg-blob-2 23s linear infinite;
+}
+
+.reg-brand-blob-3 {
+  background: radial-gradient(
+    circle,
+    rgba(101, 254, 204, 0.35) 0%,
+    rgba(236, 253, 206, 0.22) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  animation: reg-blob-3 29s linear infinite;
+}
+
+.reg-divider-vertical {
+  background: linear-gradient(
+    180deg,
+    #9f0078 0%,
+    #ff2575 10%,
+    #379eff 25%,
+    #51ffce 38%,
+    #ecffc8 46%,
+    #9f0078 50%,
+    #ff2575 60%,
+    #379eff 75%,
+    #51ffce 88%,
+    #ecffc8 96%,
+    #9f0078 100%
+  );
+  animation: reg-divider-flow-y 10s linear infinite;
+}
+
+.reg-divider-horizontal {
+  background: linear-gradient(
+    90deg,
+    #9f0078 0%,
+    #ff2575 10%,
+    #379eff 25%,
+    #51ffce 38%,
+    #ecffc8 46%,
+    #9f0078 50%,
+    #ff2575 60%,
+    #379eff 75%,
+    #51ffce 88%,
+    #ecffc8 96%,
+    #9f0078 100%
+  );
+  animation: reg-divider-flow-x 10s linear infinite;
+}
+
+.reg-gradient-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  font-family: var(--font-th-sarabun), "TH Sarabun New", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: normal;
+  letter-spacing: 0;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(90deg,
+      #ff2575 0%,
+      #3baff5 28.37%,
+      #65fecc 70.19%,
+      #ecfdce 100%);
+  transition: color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reg-gradient-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    #ff2575 0deg,
+    #3baff5 100deg,
+    #65fecc 220deg,
+    #ecfdce 300deg,
+    #ff2575 360deg
+  );
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reg-gradient-btn::after {
+  content: "";
+  position: absolute;
+  inset: 1.3px;
+  border-radius: 6.7px;
+  background-color: #0f1020;
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reg-gradient-btn:hover,
+.reg-gradient-btn:focus-visible {
+  color: #000000;
+}
+
+.reg-gradient-btn:hover::before,
+.reg-gradient-btn:focus-visible::before {
+  opacity: 1;
+  animation: reg-stroke-flow 10s linear infinite;
+}
+
+.reg-gradient-btn:hover::after,
+.reg-gradient-btn:focus-visible::after {
+  background-color: #ffffff;
+}
+
+.reg-course-card {
+  border: 1px solid #c7c7c7;
+  border-radius: 12px;
+  background-color: #ffffff;
+  transition:
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.reg-course-card-active {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(
+      90deg,
+      #ff2575 0%,
+      #37b2ff 28.73%,
+      #4bff7c 60.58%,
+      #f1ffc4 86.2%,
+      #ffe9d3 100%
+    );
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
 }
