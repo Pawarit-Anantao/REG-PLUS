@@ -42,20 +42,6 @@ export function LoginForm() {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!userId.trim() || !captcha.trim()) {
-      setStatusMessage({
-        type: "error",
-        text: "กรุณากรอกเลขประจำตัวและรหัสยืนยันให้ครบถ้วน",
-      });
-      return;
-    }
-    if (captcha.trim().toUpperCase() !== CAPTCHA_CODE) {
-      setStatusMessage({
-        type: "error",
-        text: "รหัสยืนยันไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง",
-      });
-      return;
-    }
     setStatusMessage({
       type: "success",
       text: "กำลังเข้าสู่ระบบลงทะเบียนจุฬาฯ...",
