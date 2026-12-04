@@ -42,10 +42,10 @@ export function LoginForm() {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!userId.trim() || !password.trim() || !captcha.trim()) {
+    if (!userId.trim() || !captcha.trim()) {
       setStatusMessage({
         type: "error",
-        text: "กรุณากรอกเลขประจำตัว รหัสผ่าน และรหัสยืนยันให้ครบถ้วน",
+        text: "กรุณากรอกเลขประจำตัวและรหัสยืนยันให้ครบถ้วน",
       });
       return;
     }
