@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpDown, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { CourseSidebar } from "@/components/courses/CourseSidebar";
 import { ScheduledCourseCard } from "@/components/courses/ScheduledCourseCard";
@@ -17,6 +18,7 @@ import { GradientButton } from "@/components/ui/GradientButton";
  * Interactive Timetable Planner page matching Figma TV - 11 (18:317) and TV - 12 (28:72).
  */
 export function SchedulePage() {
+  const router = useRouter();
   const {
     entries,
     getCourse,
@@ -26,7 +28,6 @@ export function SchedulePage() {
     importFromGetReg,
   } = useSchedule();
   const [gridMode, setGridMode] = useState<"class" | "exam">("class");
-  const [registeredNotice, setRegisteredNotice] = useState(false);
 
   const resolvedEntries = useMemo(() => {
     return entries
@@ -95,30 +96,12 @@ export function SchedulePage() {
               </h1>
 
               <GradientButton
-                onClick={() => setRegisteredNotice(true)}
+                onClick={() => router.push("/courses/register")}
                 className="px-6 h-[35px] !rounded-full [&::after]:!rounded-full !text-[21px]"
               >
                 ลงทะเบียนตามนี้
               </GradientButton>
             </div>
-
-            {registeredNotice && (
-              <div
-                role="status"
-                className="mt-4 rounded-[8px] border border-[#ff2575]/40 bg-[#fff5f8] px-4 py-2.5 flex items-center justify-between text-[20px] text-[#0f1020]"
-              >
-                <span>
-                  บันทึกแผนลงทะเบียนจำนวน {totalCredits} หน่วยกิตเรียบร้อยแล้ว
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setRegisteredNotice(false)}
-                  className="text-[#ff2575] underline cursor-pointer"
-                >
-                  ปิด
-                </button>
-              </div>
-            )}
 
             {/* Timetable Grid */}
             <div className="mt-5">

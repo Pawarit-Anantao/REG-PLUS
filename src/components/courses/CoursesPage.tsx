@@ -43,7 +43,11 @@ export function CoursesPage() {
       if (selectedFaculty && course.faculty !== selectedFaculty) {
         return false;
       }
-      if (selectedDepartment && course.department !== selectedDepartment) {
+      if (
+        selectedDepartment &&
+        course.department !== selectedDepartment &&
+        !course.departments?.includes(selectedDepartment)
+      ) {
         return false;
       }
       if (examDate !== "ทั้งหมด" && course.examDate !== examDate) {

@@ -18,6 +18,7 @@ export interface CourseItem {
   creditDetail: string;
   faculty: string;
   department: string;
+  departments?: string[];
   semester: string;
   dayBadge: string;
   examDate: string;
@@ -296,7 +297,7 @@ export const FACULTIES: FacultyGroup[] = [
   },
 ];
 
-export const INITIAL_COURSES: CourseItem[] = [
+const BASE_COURSES: CourseItem[] = [
   {
     code: "2206289",
     shortTitle: "DATA COMM NETWORK",
@@ -306,6 +307,7 @@ export const INITIAL_COURSES: CourseItem[] = [
     creditDetail: "LECT 3.0 CR (LECT 3.0 HR)",
     faculty: "คณะอักษรศาสตร์",
     department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
     semester: "2568/1",
     dayBadge: "MON",
     examDate: "27/พ.ย./69",
@@ -439,4 +441,527 @@ export const INITIAL_COURSES: CourseItem[] = [
       },
     ],
   },
+];
+
+interface ArtsCourseSpec {
+  code: string;
+  shortTitle: string;
+  fullTitle: string;
+  thaiTitle: string;
+  department: string;
+  departments?: string[];
+  creditDetail?: string;
+  condition?: string;
+  method?: string;
+}
+
+const SCHEDULE_SLOTS = [
+  { dayBadge: "MON", schedule: "MO09:00-12:00", examDate: "27/พ.ย./69" },
+  { dayBadge: "TUE", schedule: "TU13:00-16:00", examDate: "27/พ.ย./69" },
+  { dayBadge: "WED", schedule: "WE09:00-12:00", examDate: "28/พ.ย./69" },
+  { dayBadge: "THU", schedule: "TH13:00-16:00", examDate: "28/พ.ย./69" },
+  { dayBadge: "FRI", schedule: "FR09:00-12:00", examDate: "27/พ.ย./69" },
+];
+
+const ARTS_ROOMS = [
+  { building: "BRK", room: "401" },
+  { building: "BRK", room: "402" },
+  { building: "MCS", room: "405" },
+  { building: "MCS", room: "502" },
+  { building: "BRK", room: "308" },
+];
+
+const ARTS_CURRICULUM_SPECS: ArtsCourseSpec[] = [
+  // สาขาวิชาสารสนเทศศึกษา (หลักสูตรปรับปรุง พ.ศ. 2566)
+  {
+    code: "2205317",
+    shortTitle: "COMP PROG GEOG I",
+    fullTitle: "COMPUTER PROGRAMMING FOR GEOGRAPHERS I",
+    thaiTitle: "การเขียนโปรแกรมคอมพิวเตอร์สำหรับนักภูมิศาสตร์ 1",
+    department: "ภูมิศาสตร์และภูมิสารสนเทศ",
+    departments: ["ภูมิศาสตร์และภูมิสารสนเทศ", "สารสนเทศศึกษา"],
+  },
+  {
+    code: "2206212",
+    shortTitle: "INFO LAND",
+    fullTitle: "INFORMATION LANDSCAPES",
+    thaiTitle: "ภูมิทัศน์สารสนเทศ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206214",
+    shortTitle: "INFO SOCIETY",
+    fullTitle: "INFORMATION SOCIETY",
+    thaiTitle: "สังคมสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206216",
+    shortTitle: "INFO USER SERV",
+    fullTitle: "INFORMATION USERS AND SERVICES",
+    thaiTitle: "ผู้ใช้และบริการสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206228",
+    shortTitle: "INTRO DIC",
+    fullTitle: "INTRODUCTION TO DATA AND INFORMATION CURATION",
+    thaiTitle: "พื้นฐานการดูแลรักษาข้อมูลและสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206249",
+    shortTitle: "SYS THINK HUM",
+    fullTitle: "SYSTEMATIC THINKING FOR ISSUES IN HUMANITIES",
+    thaiTitle: "การคิดเชิงระบบสำหรับประเด็นทางมนุษยศาสตร์",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206261",
+    shortTitle: "PRIN MGT HUMAN",
+    fullTitle: "PRINCIPLES OF MANAGEMENT FOR THE HUMANITIES",
+    thaiTitle: "หลักการจัดการสำหรับมนุษยศาสตร์",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206283",
+    shortTitle: "INFO RETR SYST",
+    fullTitle: "INFORMATION RETRIEVAL SYSTEM",
+    thaiTitle: "ระบบค้นคืนสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206285",
+    shortTitle: "DIGIT INFO RES",
+    fullTitle: "DIGITIZATION OF INFORMATION RESOURCES",
+    thaiTitle: "การแปลงทรัพยากรสารสนเทศให้อยู่ในรูปดิจิทัล",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206290",
+    shortTitle: "INTRO DIGIT HUMAN",
+    fullTitle: "INTRODUCTION TO DIGITAL HUMANITIES",
+    thaiTitle: "พื้นฐานมนุษยศาสตร์ดิจิทัล",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206313",
+    shortTitle: "INFO LIT INST",
+    fullTitle: "INFORMATION LITERACY INSTRUCTIONS",
+    thaiTitle: "การสอนการรู้สารสนเทศ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206315",
+    shortTitle: "MOD PUB TRADE",
+    fullTitle: "THE MODERN PUBLISHING TRADE",
+    thaiTitle: "ธุรกิจการพิมพ์สมัยใหม่",
+    department: "สารสนเทศศึกษา",
+    creditDetail: "LECT 2.0 CR / LAB 1.0 CR (LECT 2.0 HR / LAB 2.0 HR)",
+  },
+  {
+    code: "2206333",
+    shortTitle: "SYS DES INFO",
+    fullTitle: "SYSTEM DESIGN FOR INFORMATION WORK",
+    thaiTitle: "การออกแบบระบบสำหรับงานสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206352",
+    shortTitle: "EDRL PROF",
+    fullTitle: "EDITORIAL PROFESSION",
+    thaiTitle: "วิชาชีพบรรณาธิการ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206353",
+    shortTitle: "EDRL DIS",
+    fullTitle: "EDITORIAL DISCUSSION",
+    thaiTitle: "เสวนาบรรณาธิการ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206356",
+    shortTitle: "LIB COL MGT ORG",
+    fullTitle: "LIBRARY COLLECTION MANAGEMENT AND ORGANIZATION",
+    thaiTitle: "การจัดการและจัดระบบทรัพยากรสารสนเทศห้องสมุด",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206358",
+    shortTitle: "BUSINESS INFO SOU",
+    fullTitle: "BUSINESS INFORMATION SOURCES",
+    thaiTitle: "แหล่งสารสนเทศทางธุรกิจ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206366",
+    shortTitle: "STAT HUMAN RES",
+    fullTitle: "STATISTICS FOR HUMANITIES RESEARCH",
+    thaiTitle: "สถิติเพื่อการวิจัยด้านมนุษยศาสตร์",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206375",
+    shortTitle: "ARCHIVES MGT",
+    fullTitle: "ARCHIVES MANAGEMENT",
+    thaiTitle: "การจัดการจดหมายเหตุ",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206376",
+    shortTitle: "CUL HERI INFO MGT",
+    fullTitle: "CULTURAL HERITAGE INFORMATION MANAGEMENT",
+    thaiTitle: "การจัดการสารสนเทศมรดกทางวัฒนธรรม",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206379",
+    shortTitle: "OFFICE RECS MGT",
+    fullTitle: "OFFICE RECORDS MANAGEMENT",
+    thaiTitle: "การจัดการเอกสารในสำนักงาน",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206385",
+    shortTitle: "DATA MGT HUMAN",
+    fullTitle: "DATABASE MANAGEMENT FOR THE HUMANITIES",
+    thaiTitle: "การจัดการฐานข้อมูลสำหรับมนุษยศาสตร์",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206386",
+    shortTitle: "USE IN DE INF WRK",
+    fullTitle: "USER INTERFACE DESIGN IN INFORMATION WORK",
+    thaiTitle: "การออกแบบส่วนต่อประสานกับผู้ใช้ในงานสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206415",
+    shortTitle: "MKT PR INFO ORG",
+    fullTitle: "MARKETING AND PUBLIC RELATIONS FOR INFORMATION ORGANIZATIONS",
+    thaiTitle: "การตลาดและการประชาสัมพันธ์สำหรับองค์กรสารสนเทศ",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206437",
+    shortTitle: "KNOWLEDGE MGT ORG",
+    fullTitle: "KNOWLEDGE MANAGEMENT IN ORGANIZATIONS",
+    thaiTitle: "การจัดการความรู้ในองค์กร",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206439",
+    shortTitle: "RES DATA MGT",
+    fullTitle: "RESEARCH DATA MANAGEMENT",
+    thaiTitle: "การจัดการข้อมูลวิจัย",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206442",
+    shortTitle: "TOOLS DIGIT HUMAN",
+    fullTitle: "TOOLS FOR DIGITAL HUMANITIES",
+    thaiTitle: "เครื่องมือสำหรับมนุษยศาสตร์ดิจิทัล",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206484",
+    shortTitle: "INFO REPACKAGING",
+    fullTitle: "INFORMATION REPACKAGING",
+    thaiTitle: "การประมวลสารสนเทศสำเร็จรูป",
+    department: "สารสนเทศศึกษา",
+  },
+  {
+    code: "2206489",
+    shortTitle: "INDEP STUDY",
+    fullTitle: "INDEPENDENT STUDY",
+    thaiTitle: "การศึกษาอิสระ",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+    creditDetail: "LECT 1.0 CR / LAB 2.0 CR (LECT 1.0 HR / LAB 6.0 HR)",
+    condition: "CONSENT OF FACULTY",
+    method: "INDV",
+  },
+  {
+    code: "2206493",
+    shortTitle: "CAP PROJ IS",
+    fullTitle: "CAPSTONE PROJECT IN INFORMATION STUDIES",
+    thaiTitle: "โครงงานบูรณาการความรู้ด้านสารสนเทศศึกษา",
+    department: "สารสนเทศศึกษา",
+    creditDetail: "LECT 1.0 CR / LAB 2.0 CR (LECT 1.0 HR / LAB 6.0 HR)",
+    condition: "CONSENT OF FACULTY",
+    method: "PROJ",
+  },
+  // สาขาวิชาเทคโนโลยีภาษาและสารสนเทศ (หลักสูตรปรับปรุง พ.ศ. 2566)
+  {
+    code: "2200158",
+    shortTitle: "APP LING TTFL",
+    fullTitle: "APPLIED LINGUISTICS FOR TEACHING THAI AS A FOREIGN LANGUAGE",
+    thaiTitle: "ภาษาศาสตร์ประยุกต์เพื่อการสอนภาษาไทยในฐานะภาษาต่างประเทศ",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาไทย"],
+  },
+  {
+    code: "2206384",
+    shortTitle: "OFFICE INFO MGT",
+    fullTitle: "OFFICE INFORMATION MANAGEMENT",
+    thaiTitle: "การจัดการสารสนเทศในสำนักงาน",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+  },
+  {
+    code: "2206491",
+    shortTitle: "PROJ INFO STUD I",
+    fullTitle: "PROJECT IN INFORMATION STUDIES I",
+    thaiTitle: "โครงการสารสนเทศศึกษา 1",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+    creditDetail: "LECT 1.0 CR / LAB 2.0 CR (LECT 1.0 HR / LAB 6.0 HR)",
+    method: "PROJ",
+  },
+  {
+    code: "2206492",
+    shortTitle: "PROJ INFO STUD II",
+    fullTitle: "PROJECT IN INFORMATION STUDIES II",
+    thaiTitle: "โครงการสารสนเทศศึกษา 2",
+    department: "สารสนเทศศึกษา",
+    departments: ["สารสนเทศศึกษา", "เทคโนโลยีภาษาและสารสนเทศ"],
+    creditDetail: "LECT 1.0 CR / LAB 2.0 CR (LECT 1.0 HR / LAB 6.0 HR)",
+    condition: "PRER 2206491 PROJ INFO STUD I",
+    method: "PROJ",
+  },
+  {
+    code: "2209304",
+    shortTitle: "GRAM SYSTEM",
+    fullTitle: "GRAMMATICAL SYSTEM",
+    thaiTitle: "ระบบไวยากรณ์",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209305",
+    shortTitle: "MEANING LANG",
+    fullTitle: "MEANING IN LANGUAGE",
+    thaiTitle: "ความหมายในภาษา",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209308",
+    shortTitle: "SOUND SYSTEM",
+    fullTitle: "SOUND SYSTEM",
+    thaiTitle: "ระบบเสียง",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209309",
+    shortTitle: "VAR CHG LANG",
+    fullTitle: "VARIATION AND CHANGE IN LANGUAGE",
+    thaiTitle: "การแปรและการเปลี่ยนแปลงในภาษา",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209344",
+    shortTitle: "LING TRANSL",
+    fullTitle: "LINGUISTICS AND TRANSLATION",
+    thaiTitle: "ภาษาศาสตร์กับการแปล",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209368",
+    shortTitle: "LING ANALYS THAI",
+    fullTitle: "LINGUISTIC ANALYSIS OF THAI",
+    thaiTitle: "การวิเคราะห์ภาษาไทยตามแนวภาษาศาสตร์",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209369",
+    shortTitle: "KRA DAI LANGUAGES",
+    fullTitle: "KRA-DAI LANGUAGES",
+    thaiTitle: "ภาษาตระกูลขร้า-ไท",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209370",
+    shortTitle: "LANG MIND",
+    fullTitle: "LANGUAGE AND MIND",
+    thaiTitle: "ภาษาและความคิด",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209371",
+    shortTitle: "INTRO ROMANCE LING",
+    fullTitle: "INTRODUCTION TO ROMANCE LINGUISTICS",
+    thaiTitle: "ภาษาศาสตร์ภาษาโรมานซ์เบื้องต้น",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209372",
+    shortTitle: "INTRO COMPU LING",
+    fullTitle: "INTRODUCTION TO COMPUTATIONAL LINGUISTICS",
+    thaiTitle: "ภาษาศาสตร์คอมพิวเตอร์เบื้องต้น",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209373",
+    shortTitle: "LANG CULTURE",
+    fullTitle: "LANGUAGE AND CULTURE",
+    thaiTitle: "ภาษากับวัฒนธรรม",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209376",
+    shortTitle: "LANG CORPORA",
+    fullTitle: "LANGUAGE CORPORA",
+    thaiTitle: "คลังข้อมูลภาษา",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209377",
+    shortTitle: "FLD LING",
+    fullTitle: "FIELD LINGUISTICS",
+    thaiTitle: "ภาษาศาสตร์ภาคสนาม",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+    creditDetail: "LECT 2.0 CR / LAB 1.0 CR (LECT 2.0 HR / LAB 2.0 HR)",
+    condition: "CONSENT OF FACULTY",
+  },
+  {
+    code: "2209378",
+    shortTitle: "LANG MKTG COM",
+    fullTitle: "LANGUAGE AND MARKETING COMMUNICATIONS",
+    thaiTitle: "ภาษากับการสื่อสารทางการตลาด",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209379",
+    shortTitle: "LANG SEX",
+    fullTitle: "LANGUAGE AND SEX",
+    thaiTitle: "ภาษากับเพศ",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209381",
+    shortTitle: "SPEECH TECH",
+    fullTitle: "SPEECH TECHNOLOGY",
+    thaiTitle: "เทคโนโลยีวัจนะ",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209382",
+    shortTitle: "MACHINE TRANSL",
+    fullTitle: "MACHINE TRANSLATION",
+    thaiTitle: "การแปลภาษาด้วยคอมพิวเตอร์",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209384",
+    shortTitle: "NLU",
+    fullTitle: "NATURAL LANGUAGE UNDERSTANDING",
+    thaiTitle: "การเข้าใจภาษาธรรมชาติ",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209390",
+    shortTitle: "SEL TOP LANG TECH",
+    fullTitle: "SELECTED TOPICS IN LANGUAGE TECHNOLOGY",
+    thaiTitle: "เรื่องคัดเฉพาะทางเทคโนโลยีภาษา",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+  {
+    code: "2209491",
+    shortTitle: "PROJ LANG TECH I",
+    fullTitle: "PROJECT IN LANGUAGE TECHNOLOGY I",
+    thaiTitle: "โครงการเทคโนโลยีภาษา 1",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+    creditDetail: "LECT 1.0 CR / LAB 2.0 CR (LECT 1.0 HR / LAB 6.0 HR)",
+    method: "PROJ",
+  },
+  {
+    code: "2209492",
+    shortTitle: "PROJ LANG TECH II",
+    fullTitle: "PROJECT IN LANGUAGE TECHNOLOGY II",
+    thaiTitle: "โครงการเทคโนโลยีภาษา 2",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+    creditDetail: "LECT 1.0 CR / LAB 2.0 CR (LECT 1.0 HR / LAB 6.0 HR)",
+    condition: "PRER 2209491 PROJ LANG TECH I",
+    method: "PROJ",
+  },
+  {
+    code: "2209607",
+    shortTitle: "CLINIC LING",
+    fullTitle: "CLINICAL LINGUISTICS",
+    thaiTitle: "ภาษาศาสตร์เชิงคลินิก",
+    department: "เทคโนโลยีภาษาและสารสนเทศ",
+    departments: ["เทคโนโลยีภาษาและสารสนเทศ", "ภาษาศาสตร์"],
+  },
+];
+
+function buildArtsCurriculumCourses(): CourseItem[] {
+  return ARTS_CURRICULUM_SPECS.map((spec, index) => {
+    const slot = SCHEDULE_SLOTS[index % SCHEDULE_SLOTS.length];
+    const place = ARTS_ROOMS[index % ARTS_ROOMS.length];
+    return {
+      code: spec.code,
+      shortTitle: spec.shortTitle,
+      fullTitle: spec.fullTitle,
+      thaiTitle: spec.thaiTitle,
+      credits: 3,
+      creditDetail: spec.creditDetail ?? "LECT 3.0 CR (LECT 3.0 HR)",
+      faculty: "คณะอักษรศาสตร์",
+      department: spec.department,
+      departments: spec.departments,
+      semester: "2568/1",
+      dayBadge: slot.dayBadge,
+      examDate: slot.examDate,
+      midtermExam: "TDF (รอประกาศ)",
+      finalExam: "TDF (รอประกาศ)",
+      condition: spec.condition ?? "-",
+      sections: [
+        {
+          section: "1",
+          method: spec.method ?? "LECT",
+          schedule: slot.schedule,
+          building: place.building,
+          room: place.room,
+          instructor: "STAFF",
+          note: "-",
+          enrolled: "0/30",
+        },
+      ],
+    };
+  });
+}
+
+export const INITIAL_COURSES: CourseItem[] = [
+  ...BASE_COURSES,
+  ...buildArtsCurriculumCourses(),
 ];
